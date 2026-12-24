@@ -33,20 +33,20 @@ class Point {
 
     @Override
     public boolean equals(Object o) {
-        // 1. Это тот же самый объект? Точно равен.
+        // 1. Це той самий об'єкт? Точно рівні.
         if (this == o) return true;
-        // 2. null никогда не равен объекту.
+        // 2. null ніколи не дорівнює об'єкту.
         if (o == null) return false;
-        // 3. Проверяем тип и сразу приводим (pattern matching для instanceof)
+        // 3. Перевіряємо тип і одразу приводимо (pattern matching для instanceof)
         if (!(o instanceof Point other)) return false;
-        // 4. Сравниваем поля по значению
+        // 4. Порівнюємо поля за значенням
         return x == other.x && y == other.y && z == other.z;
     }
 
     @Override
     public int hashCode() {
-        // По тем же полям, что и в equals().
-        return Objects.hash(x, y, z);
+        // За тими ж полями, що й в equals().
+        return java.util.Objects.hash(x, y, z);
     }
 }
 
