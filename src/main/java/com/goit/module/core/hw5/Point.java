@@ -1,7 +1,5 @@
 package com.goit.module.core.hw5;
 
-import java.util.Objects;
-
 class Point {
     private int x;
     private int y;
@@ -31,18 +29,20 @@ class Point {
         this.z = z;
     }
 
+    // Перевизначення методу equals() для порівняння об'єктів Point за значеннями полів x, y та z.
     @Override
     public boolean equals(Object o) {
-        // 1. Це той самий об'єкт? Точно рівні.
+        // Перевірка на рівність об'єктів за значеннями полів x, y та z.
         if (this == o) return true;
-        // 2. null ніколи не дорівнює об'єкту.
-        if (o == null) return false;
-        // 3. Перевіряємо тип і одразу приводимо (pattern matching для instanceof)
-        if (!(o instanceof Point other)) return false;
-        // 4. Порівнюємо поля за значенням
-        return x == other.x && y == other.y && z == other.z;
+        // Перевірка на null та тип об'єкта.
+        if (o == null || getClass() != o.getClass()) return false;
+        // Приведення об'єкта до типу Point для порівняння полів.
+        Point point = (Point) o;
+        // Порівняння значень полів x, y та z.
+        return x == point.x && y == point.y && z == point.z;
     }
 
+    // Перевизначення методу hashCode() для забезпечення узгодженості з методом equals().
     @Override
     public int hashCode() {
         // За тими ж полями, що й в equals().
